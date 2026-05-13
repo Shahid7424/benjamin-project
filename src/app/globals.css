@@ -1,26 +1,124 @@
+
+@tailwind utilities;
 @import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-1: #f0eff8;
+  --bg-2: #e6e5f1;
+  --bg-3: #dcdbea;
+  --ink: #0e0e1a;
+  --ink-muted: #6b6b7e;
+  --blue: #4b7bf5;
+  --ghost: rgba(193, 191, 218, 0.55);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hero gradient + subtle radial vignette */
+.hero-bg {
+  background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+}
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.6) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(195, 200, 240, 0.4) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ──────── CSS-RENDERED PRODUCT (replace with <Image /> once asset is available) ──────── */
+.lens-case {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 105px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(225, 228, 250, 0.4) 40%,
+    rgba(200, 205, 245, 0.3) 70%,
+    rgba(230, 232, 250, 0.5) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(2px);
+  box-shadow:
+    inset 0 3px 16px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 22px rgba(165, 170, 225, 0.25),
+    0 24px 60px -10px rgba(110, 115, 200, 0.28),
+    0 10px 28px -8px rgba(140, 140, 220, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+}
+.lens-case::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14%;
+  width: 72%;
+  height: 28px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.75) 50%, transparent 100%);
+  border-radius: 50%;
+  filter: blur(3px);
+  opacity: 0.9;
+}
+.lens-case::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: 20%;
+  width: 60%;
+  height: 14px;
+  background: linear-gradient(90deg, transparent, rgba(180, 190, 240, 0.35), transparent);
+  border-radius: 50%;
+  filter: blur(4px);
+}
+.lens {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(205, 220, 255, 0.85) 18%,
+    rgba(155, 185, 255, 0.7) 42%,
+    rgba(110, 150, 245, 0.5) 72%,
+    rgba(95, 130, 235, 0.4) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 3px 14px rgba(255, 255, 255, 0.85),
+    inset -3px -5px 22px rgba(110, 140, 230, 0.35),
+    inset 4px 6px 18px rgba(255, 255, 255, 0.55),
+    0 8px 26px -4px rgba(110, 135, 225, 0.3);
+}
+.lens::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 22%;
+  width: 32%;
+  height: 26%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.95), transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+.lens::after {
+  content: "";
+  position: absolute;
+  bottom: 22%;
+  right: 28%;
+  width: 10%;
+  height: 10%;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  filter: blur(1px);
 }
