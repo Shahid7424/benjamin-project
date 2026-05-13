@@ -25,7 +25,10 @@ export default function FeatureCard({
       className={`absolute z-10 flex w-[270px] items-start gap-3 rounded-2xl border border-white/70 bg-white/55 p-[14px_18px_14px_14px] shadow-[0_8px_28px_-8px_rgba(90,90,160,0.18),0_2px_6px_rgba(80,80,140,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur-xl backdrop-saturate-150 ${className}`}
     >
       <div className="flex h-9 w-9 min-w-9 items-center justify-center rounded-[10px] border border-[#dcdaf0]/70 bg-[#f5f4fc]/90">
-        <span className="block h-[18px] w-[18px] text-[#4B4A6B]" aria-hidden="true">
+        <span
+          className="block h-[18px] w-[18px] text-[#4B4A6B]"
+          aria-hidden="true"
+        >
           {icon}
         </span>
       </div>

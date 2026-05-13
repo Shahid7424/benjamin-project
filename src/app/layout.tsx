@@ -2,22 +2,17 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Vision XR Max — The world's most advanced augmented vision",
-  description:
-    "Vision XR Max delivers adaptive vision and seamless neural tracking in a refined, glass-finished form factor.",
+  title: "Vision XR Max",
+  description: "The world's most advanced augmented vision",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="font-sans antialiased text-ink">{children}</body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

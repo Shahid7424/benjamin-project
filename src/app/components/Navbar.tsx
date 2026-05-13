@@ -22,7 +22,6 @@ export default function Navbar() {
         </svg>
       </div>
 
-      {/* Right side */}
       <nav className="flex items-center gap-9" aria-label="Primary">
         <a
           href="#features"
