@@ -1,20 +1,12 @@
-import Hero from "./components/Hero";
- 
+
+import HeroSlider from "./components/HeroSlider";
+
+
+
 export default function Home() {
   return (
-    <main className="min-h-screen w-full">
-      <Hero />
+    <main>
+      <HeroSlider />
     </main>
   );
 }
- 
-
-
-
-
-
-
-
-
-
-
